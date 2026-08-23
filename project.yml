@@ -1,0 +1,105 @@
+name: CopyPath
+options:
+  bundleIdPrefix: com.schachte
+  deploymentTarget:
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEAD_CODE_STRIPPING: YES
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+targets:
+  CopyPath:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Shared
+    dependencies:
+      - target: CopyPathFinderExtension
+        embed: true
+        codeSign: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Copy Path
+        CFBundleName: Copy Path
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.utilities
+        LSMinimumSystemVersion: "14.0"
+        NSHumanReadableCopyright: ""
+        NSAppleEventsUsageDescription: Copy Path asks Finder what is selected when you press one of its keyboard shortcuts.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.schachte.CopyPath
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes:
+              - copypath
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.schachte.CopyPath
+        PRODUCT_NAME: CopyPath
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: NO
+        COMBINE_HIDPI_IMAGES: YES
+  CopyPathFinderExtension:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: FinderExtension
+      - path: Shared
+    info:
+      path: FinderExtension/Info.plist
+      properties:
+        CFBundleDisplayName: Copy Path
+        CFBundleName: Copy Path
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: "14.0"
+        NSHumanReadableCopyright: ""
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.FinderSync
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).FinderSync
+    entitlements:
+      path: FinderExtension/CopyPathFinderExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        # Walking up to a repository root means stat-ing folders Finder never
+        # handed us, and preferences live in the app's domain, not the
+        # extension's container.
+        com.apple.security.temporary-exception.files.absolute-path.read-only:
+          - /
+        com.apple.security.temporary-exception.shared-preference.read-only:
+          - com.schachte.CopyPath.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.schachte.CopyPath.FinderExtension
+        PRODUCT_NAME: CopyPathFinderExtension
+        SKIP_INSTALL: YES
+  CopyPathTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: CopyPathTests
+    dependencies:
+      - target: CopyPath
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.schachte.CopyPathTests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CopyPath:
+    build:
+      targets:
+        CopyPath: all
+        CopyPathTests: [test]
+    test:
+      gatherCoverageData: true
+      targets:
+        - CopyPathTests
