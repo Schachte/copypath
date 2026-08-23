@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Run tests
+        run: ./scripts/test.sh
+      - name: Build disk image
+        run: ./scripts/package.sh
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          token: ${{ secrets.GITEA_TOKEN || github.token }}
+          files: .build/CopyPath-*.dmg
+          body: |
+            Copy Path ${{ github.ref_name }}
+
+            Download the `.dmg`, drag CopyPath to Applications, and open it.

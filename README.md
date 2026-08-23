@@ -8,7 +8,7 @@ Copy a file's path from Finder's right-click menu: absolute or relative, for the
 
 ## Install
 
-**Disk image.** Download `CopyPath-1.0.dmg` from [Releases](https://github.com/schachte/CopyPath/releases), drag **CopyPath** to Applications, and open it. The build is signed to run locally rather than notarised, so the first launch needs Control-click → **Open** (or run `xattr -dr com.apple.quarantine /Applications/CopyPath.app`). Then click **Open Finder Extension Settings…** and switch on **Copy Path** under Finder extensions.
+**Disk image.** Download `CopyPath-1.0.dmg` from [Releases](../../../releases), drag **CopyPath** to Applications, and open it. The build is signed to run locally rather than notarised, so the first launch needs Control-click → **Open** (or run `xattr -dr com.apple.quarantine /Applications/CopyPath.app`). Then click **Open Finder Extension Settings…** and switch on **Copy Path** under Finder extensions.
 
 **From source** (needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen), `brew install xcodegen`):
 
