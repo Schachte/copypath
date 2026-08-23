@@ -1,6 +1,6 @@
 # Copy Path
 
-Copy a file's path straight from Finder's right-click menu — absolute or relative, for the file, its folder, or the folder above.
+Copy a file's path from Finder's right-click menu: absolute or relative, for the file, its folder, or the folder above.
 
 | | |
 | --- | --- |
@@ -8,7 +8,7 @@ Copy a file's path straight from Finder's right-click menu — absolute or relat
 
 ## Install
 
-**Disk image** — download `CopyPath-1.0.dmg` from [Releases](https://github.com/schachte/CopyPath/releases), drag **CopyPath** to Applications, and open it. The build is signed to run locally rather than notarised, so the first launch needs Control-click → **Open** — or `xattr -dr com.apple.quarantine /Applications/CopyPath.app`. Then click **Open Finder Extension Settings…** and switch on **Copy Path** under Finder extensions.
+**Disk image.** Download `CopyPath-1.0.dmg` from [Releases](https://github.com/schachte/CopyPath/releases), drag **CopyPath** to Applications, and open it. The build is signed to run locally rather than notarised, so the first launch needs Control-click → **Open** (or run `xattr -dr com.apple.quarantine /Applications/CopyPath.app`). Then click **Open Finder Extension Settings…** and switch on **Copy Path** under Finder extensions.
 
 **From source** (needs Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen), `brew install xcodegen`):
 
@@ -23,8 +23,8 @@ Then enable the extension as above. Right-click anything in Finder.
 ## Features
 
 - **Copy Absolute / Relative Path** on any file, folder, sidebar item, or window background. Multiple items copy one per line; the rows say how many.
-- **View Path…** — a panel with every variant (file, current folder, parent folder, each absolute and relative), one copy button each.
-- **Shortcuts** — `⌃⌥⌘P` view, `⌃⌥⌘C` absolute, `⌃⌥⌘R` relative, acting on the current Finder selection. Rebindable to any one-to-four-key combination.
+- **View Path…** opens a panel with every variant (file, current folder, parent folder; each absolute and relative), one copy button each.
+- **Shortcuts:** `⌃⌥⌘P` view, `⌃⌥⌘C` absolute, `⌃⌥⌘R` relative, acting on the current Finder selection. Rebindable to any one-to-four-key combination.
 - **Toast** under the menu bar confirming what was copied.
 
 Relative paths are measured from the nearest `.git` ancestor by default (like Xcode or VS Code), or from the enclosing folder or your home folder. Anything outside that base falls back to absolute.
@@ -33,12 +33,12 @@ Relative paths are measured from the nearest `.git` ancestor by default (like Xc
 
 | Tab | |
 | --- | --- |
-| **Menu** | Which rows Finder shows. The preview is the editor — right-click a row to rename, move, or remove it. |
+| **Menu** | Which rows Finder shows. The preview is the editor: right-click a row to rename, move, or remove it. |
 | **Format** | Relative-path base, `~` shortening, shell quoting, how multiple items are joined. |
 | **Shortcuts** | The global shortcuts. Click one and press a new combination. |
 | **General** | Extension status, toast toggle, optional menu bar icon. |
 
-Shortcuts and toasts need the app running — turn on the menu bar icon so it stays alive after you close the window. macOS asks once for permission to control Finder, which is how the shortcuts read the selection.
+Shortcuts and toasts need the app running, so turn on the menu bar icon to keep it alive after you close the window. macOS asks once for permission to control Finder, which is how the shortcuts read the selection.
 
 ## Uninstall
 
