@@ -2,10 +2,9 @@
 
 Copy a file's path straight from Finder's right-click menu — absolute or relative, for the file, its folder, or the folder above.
 
-<p>
-  <img src="docs/finder-menu.png" alt="Copy Path's rows in Finder's right-click menu" width="100%">
-  <img src="docs/view-path.png" alt="The View Path window, listing every path variant" width="100%">
-</p>
+| | |
+| --- | --- |
+| <img src="docs/finder-menu.png" alt="Copy Path's rows in Finder's right-click menu" width="100%"> | <img src="docs/view-path.png" alt="The View Path window, listing every path variant" width="100%"> |
 
 ## Install
 
